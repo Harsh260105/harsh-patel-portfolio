@@ -1,0 +1,123 @@
+/* Keeps hash targets and focused controls clear of the fixed header. */
+html {
+  scroll-padding-top: 100px;
+}
+
+/* Entrance states: only ever set by useEnter, and only until it plays. */
+[data-armed="self"],
+[data-armed="lines"] [data-command],
+[data-armed="lines"] [data-line] {
+  opacity: 0;
+}
+
+html[data-motion-paused] [data-armed],
+html[data-motion-paused] [data-armed] * {
+  opacity: 1;
+}
+
+html[data-motion-paused] .animate-blink {
+  animation: none;
+}
+
+/* Hard-shadow press: the shadow stays planted while the face moves.
+   Fast on the way down, unhurried on the way back. */
+.btn-lime,
+.btn-ink,
+.btn-cream {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-lime:active,
+.btn-ink:active,
+.btn-cream:active {
+  transition-duration: 50ms;
+  transition-timing-function: linear;
+}
+[data-arrow] {
+  transition: translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  a:hover > [data-arrow="right"] {
+    translate: 4px 0;
+  }
+  a:hover > [data-arrow="up"] {
+    translate: 2px -2px;
+  }
+}
+
+/* Product screens lift off their plate, which tilts, under the pointer. */
+.framed > .plate,
+.framed > .face {
+  transition:
+    rotate 350ms cubic-bezier(0.3, 1.7, 0.5, 1),
+    translate 350ms cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .framed:hover > .face {
+    translate: -4px -4px;
+  }
+  .framed:hover > .plate {
+    rotate: var(--swing, 2deg);
+  }
+}
+
+/* The mobile menu fades in; the highlight behind a page title draws once, as the
+   route wipe clears. */
+.page-in {
+  animation: page-in 220ms ease-out backwards;
+}
+.swipe {
+  animation: swipe 600ms 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Animates `right`, not a transform: a transform gets its own layer, which can
+   flash in front of the words for a frame when the animation ends. */
+@keyframes swipe {
+  from {
+    right: 100%;
+  }
+}
+html[data-motion-paused] :is(.page-in, .swipe) {
+  animation: none;
+}
+
+/* Home: project cards pile up while you scroll, where a card fits the screen. */
+.stack-card {
+  isolation: isolate;
+}
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .stack-card {
+    position: sticky;
+    top: calc(96px + var(--i) * 18px);
+    transform-origin: 50% 0;
+  }
+  .stack-gap {
+    margin-bottom: 24vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-armed],
+  [data-armed] * {
+    opacity: 1 !important;
+  }
+  .page-in,
+  .swipe {
+    animation: none;
+  }
+  a:hover > [data-arrow] {
+    translate: none;
+  }
+}
+
+@media print {
+  [data-armed],
+  [data-armed] * {
+    opacity: 1 !important;
+  }
+}

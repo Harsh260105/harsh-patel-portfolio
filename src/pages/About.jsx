@@ -1,195 +1,181 @@
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-
 import React from "react";
-import { skills } from "../constants";
-import { experiences } from "../constants";
-import { socialLinks } from "../constants";
+
+import { experiences, certifications, education, socialLinks } from "../constants";
 import CTA from "../components/CTA";
-import Resume from "../../HARSH-PATEL-Resume.pdf";
+import Toolbox from "../components/Toolbox";
 import PageTransition from "../components/PageTransition.jsx";
-import ReactTypingEffect from "react-typing-effect";
+import { ArrowUpRight, Check, Download, SocialIcon } from "../components/Icons";
+import Resume from "../../HARSH-PATEL-Resume.pdf";
+
+const swatch = ["bg-lime", "bg-cobalt text-cream", "bg-tangerine", "bg-cream", "bg-lime"];
+
+// Consecutive roles at the same company are shown as one block.
+const groupByCompany = (list) =>
+  list.reduce((acc, exp) => {
+    const last = acc[acc.length - 1];
+    if (last && last.company_name === exp.company_name) last.roles.push(exp);
+    else acc.push({ company_name: exp.company_name, icon: exp.icon, iconBg: exp.iconBg, roles: [exp] });
+    return acc;
+  }, []);
+
+const SectionTitle = ({ children, id }) => (
+  <h2 id={id} className="mega text-[clamp(3rem,7vw,6rem)]">
+    {children}
+  </h2>
+);
+
+// "Jan 2026 - Jul 2026" -> "2026": the year the first role at a company began.
+const startYear = (roles) => roles[roles.length - 1].date.match(/\d{4}/)[0];
 
 const About = () => {
-  // Group skills by type
-  const skillsByType = skills.reduce((acc, skill) => {
-    if (!acc[skill.type]) {
-      acc[skill.type] = [];
-    }
-    acc[skill.type].push(skill);
-    return acc;
-  }, {});
+  const profiles = socialLinks.filter((s) => s.name === "GitHub" || s.name === "LinkedIn");
+  const companies = groupByCompany(experiences);
 
   return (
     <PageTransition>
-      <section className="max-container">
-        <h1 className="head-text">
-          Hello, I'm{" "}
-          <span className="blue-gradient_text font-semibold drop-shadow">
-            <ReactTypingEffect
-              text={[
-                "Harsh",
-                "a Developer",
-                "a Computer Engineer",
-                "a Tech Enthusiast",
-                "a Learner",
-              ]}
-              speed={125}
-              eraseSpeed={100}
-              typingDelay={500}
-              eraseDelay={1300}
-              cursorRenderer={(cursor) => <span>{cursor}</span>}
-              displayTextRenderer={(text) => {
-                return <span>{text}</span>;
-              }}
-            />
-          </span>
+      <section className="page">
+        {/* Intro */}
+        <p className="kicker text-cobalt">About</p>
+        <h1 className="mega mt-4 text-[clamp(3.8rem,11vw,10.5rem)]">
+          Full&#8209;stack.
+          <br />
+          <span className="text-cobalt">UI</span> to database.
         </h1>
 
-        <div className="mt-5 flex flex-col gap-3 text-slate-500">
-          <p>
-            “I'm a Computer Engineering student at Charusat who loves turning
-            ideas into impactful digital experiences. Building projects from the
-            ground up — whether it's a platform, a tool, or a small feature — is
-            where I learn best. Through internships, team projects, and
-            technical events, I've had the chance to apply what I learn in real
-            scenarios and grow with every challenge. I'm especially drawn to how
-            the cloud and DevOps bring everything together — helping developers
-            build smarter, ship faster, and scale with confidence. What drives
-            me is the process: learning something new, building with it, and
-            seeing it make a difference. Tech is my playground — and I'm here to
-            keep building, exploring, and evolving. ” 🌟
-          </p>
-          <a
-            className="btn mt-4"
-            style={{ width: "150px" }}
-            href={Resume}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get My Resume
-          </a>
-        </div>
-
-        <div className="py-10 flex flex-col">
-          <h3 className="subhead-text">My Skills</h3>
-
-          <div className="mt-16 flex flex-col gap-12">
-            {Object.entries(skillsByType).map(([type, typeSkills]) => (
-              <div key={type} className="flex flex-col gap-4">
-                <h4 className="text-xl font-poppins font-semibold text-slate-600 mb-4">
-                  {type}
-                </h4>
-                <div className="flex flex-wrap gap-12">
-                  {typeSkills.map((skill) => (
-                    <div key={skill.name} className="block-container w-20 h-20">
-                      <div className="btn-back rounded-xl" />
-                      <div className="btn-front rounded-xl flex justify-center items-center">
-                        <img
-                          src={skill.imageUrl}
-                          alt={skill.name}
-                          className="w-1/2 h-1/2 object-contain"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="py-16">
-          <h3 className="subhead-text">Work Experience</h3>
-          <div className="mt-5 flex flex-col gap-3 text-slate-500">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+          <div className="lede space-y-4 !text-ink/80">
             <p>
-              “While my industry experience is still in its nascent stages, my
-              internships have been pivotal in providing me with exposure and
-              essential skills. These practical encounters have equipped me with
-              the tools needed to navigate the professional landscape. As I
-              continue my journey, I remain committed to learning and
-              contributing effectively.”
+              I&apos;m a Junior Software Engineer at Roima Intelligence India, contributing to TilliT, a
+              cloud-native MES platform for manufacturers. I started there as an intern in January 2026,
+              building applications with ASP.NET Core, Spring Boot and React. I studied Computer Engineering at CHARUSAT (B.Tech 2022–2026, CGPA 9.13).
+            </p>
+            <p>
+              I work across the stack: React and Next.js interfaces, REST APIs in ASP.NET Core, Spring Boot
+              and Node.js, and the SQL and NoSQL databases behind them. Recent projects include a recruitment
+              platform in .NET and React and a distributed job queue on RabbitMQ with a live dashboard. A device
+              telemetry system in Go is in progress.
             </p>
           </div>
 
-          <div className="mt-12 flex">
-            <VerticalTimeline>
-              {experiences.map((experience) => (
-                <VerticalTimelineElement
-                  key={experience.company_name}
-                  date={experience.date}
-                  icon={
-                    <div className="flex justify-center items-center h-full w-full">
-                      <img
-                        src={experience.icon}
-                        alt={experience.company_name}
-                        className="w-[80%] h-[80%] object-contain"
-                      />
-                    </div>
-                  }
-                  iconStyle={{ background: experience.iconBg }}
-                  contentStyle={{
-                    borderBottom: "8px",
-                    borderStyle: "solid",
-                    borderBottomColor: experience.iconBg,
-                    boxShadow: "none",
-                  }}
-                >
-                  <div>
-                    <h3 className="text-black text-xl font-poppins font-semibold">
-                      {experience.title}
-                    </h3>
+          <div className="sticker rotate-1 p-6">
+            <dl className="space-y-3 text-sm">
+              {[
+                ["Role", experiences[0].title],
+                ["Company", experiences[0].company_name],
+                ["Certified", "AWS Solutions Architect – Associate"],
+                ["Degree", `B.Tech, CGPA ${education.cgpa}`],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-b-2 border-dashed border-ink/15 pb-2">
+                  <dt className="kicker text-faint">{k}</dt>
+                  <dd className="text-right font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={Resume} download="Harsh-Patel-Resume.pdf" className="btn-lime !px-4 !py-2">
+                <Download /> Resume
+              </a>
+              {profiles.map((s) => (
+                <a key={s.name} href={s.link} target="_blank" rel="noopener noreferrer" className="btn-cream !px-4 !py-2">
+                  <SocialIcon name={s.name} /> {s.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
 
-                    <p
-                      className="text-black-500 dark:text-gray-300 font-base"
-                      style={{ margin: 0 }}
+        {/* Experience */}
+        <section className="section" aria-labelledby="exp-title">
+          <SectionTitle id="exp-title">Where I&apos;ve worked</SectionTitle>
+          <ol className="mt-12 flex flex-col gap-10">
+            {companies.map((co, ci) => (
+              <li key={co.company_name} className="lg:grid lg:grid-cols-[8.5rem_1fr] lg:gap-8">
+                {/* Dates are on each role below; this is the at-a-glance version. */}
+                <p className="hidden pt-3 font-display text-6xl leading-none lg:block" aria-hidden="true">
+                  {startYear(co.roles)}
+                </p>
+                <div className="sticker overflow-hidden !bg-cream">
+                  <div className={`flex items-center gap-4 border-b-[3px] border-ink px-6 py-4 ${swatch[ci % swatch.length]}`}>
+                    <span
+                      className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border-[3px] border-ink"
+                      style={{ background: co.iconBg }}
                     >
-                      {experience.company_name}
-                    </p>
+                      <img src={co.icon} alt="" className="h-8 w-8 object-contain" />
+                    </span>
+                    <h3 className="font-display text-3xl uppercase leading-none sm:text-4xl">{co.company_name}</h3>
                   </div>
-
-                  <ul className="my-5 list-disc ml-5 space-y-2">
-                    {experience.points.map((point, index) => (
-                      <li
-                        key={`experience-point-${index}`}
-                        className="text-black-500-50 dark:text-gray-300 font-normal pl-1 text-sm"
-                      >
-                        {point}
+                  <ol className="divide-y-2 divide-dashed divide-ink/20">
+                    {co.roles.map((exp) => (
+                      <li key={`${exp.title}-${exp.company_name}`} className="grid gap-4 px-6 py-6 md:grid-cols-[16rem_1fr]">
+                        <div>
+                          <p className="text-lg font-extrabold leading-tight">{exp.title}</p>
+                          <p className="mt-1 font-mono text-xs font-bold text-faint">{exp.date}</p>
+                        </div>
+                        <ul className="space-y-2">
+                          {exp.points.map((pt) => (
+                            <li key={pt} className="flex gap-3 text-[15px] font-medium leading-relaxed text-ink/80">
+                              <span className="mt-[7px] h-2.5 w-2.5 shrink-0 rotate-45 border-2 border-ink bg-lime" aria-hidden="true" />
+                              {pt}
+                            </li>
+                          ))}
+                        </ul>
                       </li>
                     ))}
-                  </ul>
-                </VerticalTimelineElement>
-              ))}
-            </VerticalTimeline>
-          </div>
-        </div>
-
-        <div className="py-10 flex flex-col">
-          <h3 className="subhead-text">My Socials</h3>
-
-          <div className="mt-16 flex flex-wrap gap-12">
-            {socialLinks.map((Socials) => (
-              <div className="block-container w-20 h-20">
-                <div className="btn-back rounded-xl" />
-                <div className="btn-front rounded-xl flex justify-center items-center">
-                  <img
-                    onClick={() => window.open(Socials.link, "_blank")}
-                    src={Socials.iconUrl}
-                    alt={Socials.name}
-                    className="w-1/2 h-1/2 object-contain"
-                  />
+                  </ol>
                 </div>
-              </div>
+              </li>
             ))}
+          </ol>
+        </section>
+
+        {/* Skills */}
+        <section className="section" aria-labelledby="skills-title">
+          <SectionTitle id="skills-title">The toolbox</SectionTitle>
+          <Toolbox swatch={swatch} />
+        </section>
+
+        {/* Certifications & education */}
+        <section className="section" aria-labelledby="cred-title">
+          <SectionTitle id="cred-title">Paperwork</SectionTitle>
+          <p className="lede mt-4">Certifications and education, with links to verify where they exist.</p>
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+            {certifications.map((c, i) => (
+              <li key={c.name} className={`sticker flex flex-col p-6 ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"}`}>
+                <p className="kicker text-faint">{c.issuer}</p>
+                <h3 className="mt-2 text-lg font-extrabold leading-snug">{c.name}</h3>
+                <div className="mt-auto pt-5">
+                  {c.link ? (
+                    <a href={c.link} target="_blank" rel="noopener noreferrer" className="link-ink text-sm" aria-label={`Verify ${c.name} (opens in a new tab)`}>
+                      <Check /> Verify <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <span className="kicker text-faint">Certificate</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-col gap-6 rounded-2xl border-[3px] border-ink bg-ink p-6 text-cream shadow-[6px_6px_0_0_#C6F24E] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <p className="kicker text-lime">Education</p>
+              <h3 className="mt-2 font-display text-3xl uppercase leading-none">{education.degree}</h3>
+              <p className="mt-2 text-sm font-medium text-cream/70">{education.school}</p>
+            </div>
+            <div className="flex gap-8 sm:text-right">
+              <div>
+                <p className="kicker text-cream/50">Years</p>
+                <p className="mt-1 font-display text-3xl">{education.years.replace(" - ", "–")}</p>
+              </div>
+              <div>
+                <p className="kicker text-cream/50">CGPA</p>
+                <p className="mt-1 font-display text-3xl text-lime">{education.cgpa}</p>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <hr className="border-slate-300" />
-
-        <CTA variant="about" />
+        <CTA />
       </section>
     </PageTransition>
   );

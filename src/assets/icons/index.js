@@ -24,8 +24,6 @@ import summiz from './summiz.svg'
 import threads from './threads.svg'
 import arrow from './arrow.svg'
 import contact from './contact.svg'
-import soundon from './soundon.png'
-import soundoff from './soundoff.png'
 import c from './c.svg'
 import cpp from './cpp.svg'
 import python from './python.svg'
@@ -48,6 +46,17 @@ import employee from './employee.png'
 import ideas from './ideas.png'
 import income from './income.png'
 import jobseekerT from './job-seeker-thin.png'
+import csharp from './csharp.svg'
+import dotnet from './dotnet.svg'
+import spring from './spring.svg'
+import postgresql from './postgresql.svg'
+import sqlserver from './sqlserver.svg'
+import mysql from './mysql.svg'
+import docker from './docker.svg'
+import redis from './redis.svg'
+import zustand from './zustand.svg'
+import go from './go.svg'
+import fastapi from './fastapi.svg'
 
 export {
     css,
@@ -76,8 +85,6 @@ export {
     threads,
     arrow,
     contact,
-    soundon,
-    soundoff,
     c,
     cpp,
     python,
@@ -99,5 +106,16 @@ export {
     employee,
     ideas,
     income,
-    jobseekerT
+    jobseekerT,
+    csharp,
+    dotnet,
+    spring,
+    postgresql,
+    sqlserver,
+    mysql,
+    docker,
+    redis,
+    zustand,
+    go,
+    fastapi
 }

@@ -1,292 +1,106 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --blue-rgb: 237 245 255;
-  --green-rgb: 125 161 35;
-}
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
 
-@keyframes wave {
-  0% {
-    transform: rotate(0deg);
+  body {
+    @apply bg-paper font-sans text-ink;
   }
-  10% {
-    transform: rotate(14deg);
+
+  /* Tilted frames poke out a few pixels; clip (not hidden) keeps sticky working. */
+  #root {
+    overflow-x: clip;
   }
-  20% {
-    transform: rotate(-8deg);
+
+  ::selection {
+    @apply bg-lime text-ink;
   }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(0deg);
+
+  :focus-visible {
+    outline: 3px solid #3654ff;
+    outline-offset: 3px;
   }
 }
 
-.waving-hand {
-  display: inline-block;
-  animation: wave 2.5s infinite;
-  transform-origin: 70% 70%;
-}
-
-body {
-  font-family: "Work Sans", sans-serif;
-}
-
-body:has(.card[data-color="blue"]:hover) {
-  background-color: rgb(var(--blue-rgb) / 25%);
-}
-
-body:has(.card[data-color="green"]:hover) {
-  background-color: rgb(var(--green-rgb) / 25%);
-}
-
-@layer utilities {
-  .max-container {
-    @apply max-w-5xl mx-auto sm:p-16 pb-12 !pt-[126px] px-8 min-h-[calc(100vh-80px)];
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
 
-  .head-text {
-    @apply sm:text-5xl text-3xl font-semibold sm:leading-snug font-poppins text-black dark:text-white;
+  .page {
+    @apply container-site pb-24 pt-28 sm:pt-36;
   }
 
-  .subhead-text {
-    @apply font-semibold sm:text-3xl text-xl relative font-poppins text-black dark:text-white;
+  .section {
+    @apply mt-28 sm:mt-40;
   }
 
-  .blue-gradient_text {
-    @apply bg-gradient-to-r from-[#00c6ff] to-[#0072ff] bg-clip-text text-transparent;
+  /* Giant condensed headline. */
+  .mega {
+    @apply font-display uppercase leading-[0.92] tracking-[-0.01em] text-ink;
   }
 
-  .input {
-    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 mt-2.5 font-normal shadow-card;
+  .kicker {
+    @apply font-mono text-xs font-bold uppercase tracking-[0.16em];
   }
 
-  .textarea {
-    @apply block p-2.5 w-full text-sm text-gray-900 dark:text-white bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-600 focus:ring-blue-500 focus:border-blue-500 mt-2.5 font-normal shadow-card;
+  .lede {
+    @apply text-base font-medium leading-relaxed text-muted sm:text-lg;
+  }
+
+  /* "Sticker" surfaces: thick ink outline + hard offset shadow, no blur. */
+  .sticker {
+    @apply rounded-2xl border-[3px] border-ink bg-cream shadow-hard;
   }
 
   .btn {
-    @apply text-white bg-gradient-to-r from-[#00c6ff] to-[#0072ff] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full border-[3px] border-ink px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide shadow-hard-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard active:translate-x-1 active:translate-y-1 active:shadow-none disabled:pointer-events-none disabled:opacity-60;
   }
 
-  .header {
-    @apply flex justify-between items-center sm:px-16 px-8 py-4 max-w-5xl mx-auto absolute top-0 bg-transparent z-10 right-0 left-0;
+  .btn-lime {
+    @apply btn bg-lime text-ink;
   }
 
-  .footer {
-    @apply max-w-5xl mx-auto sm:px-16 pb-6 px-8 flex flex-col gap-7;
+  .btn-ink {
+    @apply btn bg-ink text-cream shadow-[4px_4px_0_0_#3654FF] hover:shadow-[6px_6px_0_0_#3654FF];
   }
 
-  .footer-container {
-    @apply flex flex-wrap gap-7 items-center justify-between;
+  .btn-cream {
+    @apply btn bg-cream text-ink;
   }
 
-  .info-box {
-    @apply mx-5 relative flex text-white flex-col gap-3 max-w-2xl neo-brutalism-blue pt-4 pb-12 px-8;
+  .chip {
+    @apply inline-flex items-center rounded-md border-2 border-ink bg-cream px-2 py-0.5 font-mono text-[11px] font-bold leading-5 text-ink;
   }
 
-  .neo-btn {
-    @apply py-3 px-6 rounded-lg text-blue-500 text-center font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto right-0 left-0 flex justify-center items-center gap-3;
+  .link-ink {
+    @apply inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wide text-ink underline decoration-[3px] decoration-lime underline-offset-4 hover:decoration-cobalt;
   }
 
-  .cta {
-    @apply w-full flex items-center md:flex-row flex-col sm:mt-16 mt-8 gap-7;
+  .field {
+    @apply mt-2 block w-full rounded-xl border-[3px] border-ink bg-cream px-4 py-3 font-sans text-[15px] font-medium text-ink placeholder:text-faint transition-shadow focus:shadow-hard-sm focus:outline-none;
   }
 
-  .cta-text {
-    @apply text-black-500 dark:text-white font-extrabold flex-1 text-3xl max-md:text-center;
+  /* Faint dotted paper texture. */
+  .dots {
+    background-image: radial-gradient(#12121222 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
   }
 }
 
-.glassmorphism {
-  background: rgba(8, 116, 239, 0.07);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.logo {
-  border-radius: 8.889px;
-  background: #fff;
-  box-shadow: 0px 10px 35px -4px rgba(67, 83, 255, 0.15),
-    0px 1.5px 4px -1px rgba(67, 83, 255, 0.2);
-}
-
-.block-container {
-  position: relative;
-  transition: 250ms;
-  perspective: 500px;
-}
-
-.block-container .btn-back {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: inherit;
-  height: inherit;
-  transition: 250ms;
-  transform-style: preserve-3d;
-  transform-origin: bottom right;
-  transform: rotateZ(15deg);
-  will-change: transform;
-  box-shadow: 16px 0 40px #e4e4e4;
-}
-
-/* Reduce shadow intensity in dark mode */
-:root.dark .block-container .btn-back {
-  box-shadow: 16px 0 30px rgba(76, 108, 153, 0.3);
-}
-
-.block-container .btn-back-red {
-  background: linear-gradient(135deg, #ff4b1f -20%, #ff9068 120%);
-}
-
-.block-container .btn-back-green {
-  background: linear-gradient(135deg, #adfda2 -20%, #11d3f3 120%);
-}
-
-.block-container .btn-back-yellow {
-  background: linear-gradient(135deg, #f7971e -20%, #ffd200 120%);
-}
-
-.block-container .btn-back-blue {
-  background: linear-gradient(135deg, #0061ff -20%, #60efff 120%);
-}
-
-.block-container .btn-back-orange {
-  background: linear-gradient(135deg, #ff0f7b -20%, #f89b29 120%);
-}
-
-.block-container .btn-back-pink {
-  background: linear-gradient(135deg, #e81cff -20%, #40c9ff 120%);
-}
-
-.block-container .btn-back-black {
-  background: linear-gradient(135deg, #0a1647 -20%, #e4e7e4 120%);
-}
-
-.block-container .btn-front {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: inherit;
-  height: inherit;
-  background-color: #ffffff33;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  transition: 250ms;
-  transform-style: preserve-3d;
-  transform-origin: top left;
-  overflow: hidden;
-}
-
-/* Frosted glass effect for dark mode */
-:root.dark .block-container .btn-front {
-  background-color: rgba(55, 65, 81, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  /* border: 0.25px solid rgba(255, 255, 255, 0.04); */
-}
-
-.block-container:hover > .btn-back {
-  transform: translateZ(20px) rotateZ(15deg) rotateX(-20deg) rotateY(-20deg);
-}
-
-.block-container:hover > .btn-front {
-  transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
-}
-
-/* Enhanced hover effect for dark mode */
-:root.dark .block-container:hover > .btn-back {
-  transform: translateZ(20px) rotateZ(15deg) rotateX(-20deg) rotateY(-20deg);
-  box-shadow: 16px 0 30px rgba(76, 108, 153, 0.4);
-}
-
-:root.dark .block-container:hover > .btn-front {
-  transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
-  background-color: rgba(55, 65, 81, 0.4);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-}
-
-/* Neo Brutalism */
-.neo-brutalism-blue {
-  background: #2b77e7;
-  position: relative;
-  border-radius: 10px;
-  border: #2b77e7;
-  box-shadow: 0.6vmin 0.6vmin #336cc1, 1vmin 1vmin #0092db, 1vmin 1vmin #0092db,
-    0.65vmin 1vmin #0092db, 1vmin 0.65vmin #0092db;
-}
-
-.neo-brutalism-white {
-  background: #fff;
-  border: #fff;
-  box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
-    0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
-}
-
-:root .vertical-timeline-element-date {
-  margin-right: 10px;
-  margin-left: 10px;
-}
-
-/* VerticalTimeline custom styles */
-:root.dark .vertical-timeline-element-date {
-  color: #ffffff !important;
-  opacity: 0.8;
-  margin-right: 10px;
-  margin-left: 10px;
-}
-
-/* Dark mode styles for timeline */
-:root.dark .vertical-timeline-element-content {
-  background: rgba(30, 41, 59, 0.8);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-:root.dark .vertical-timeline-element-content-arrow {
-  border-right: 7px solid rgba(30, 41, 59, 0.8);
-}
-
-:root.dark .vertical-timeline-element h3 {
-  color: rgba(255, 255, 255, 0.95) !important;
-}
-
-:root.dark .vertical-timeline-element p {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-:root.dark .vertical-timeline-element li {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-:root.dark .vertical-timeline::before {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-@media only screen and (min-width: 1170px) {
-  :root.dark .vertical-timeline-element-date {
-    color: #ffffff !important;
-    opacity: 0.8;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

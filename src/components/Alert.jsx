@@ -1,17 +1,18 @@
-import React from 'react'
+import React from "react";
 
 const Alert = ({ type, text }) => {
+  const ok = type !== "danger";
   return (
-    <div className='absolute top-10 left-0 right-0 flex justify-center items-center'>
-        <div className={`${type === 'danger' ? 'bg-red-800' : 'bg-blue-800'} p-2 text-indigo-100 leading-none lg:rounded-full flex lg:inline-flex items-center`} role='alert'>
-
-            <p className={`${type === 'danger' ? 'bg-red-500' : 'bg-blue-500'} flex rounded-full uppercase px-2 py-1 font-semibold mr-3 text-xs`}>{type === 'danger' ? 'Failed' : 'Success'}</p>
-            
-            <p className='mr-2 text-left'>{text}</p>
-        
-        </div>
+    <div
+      role={ok ? "status" : "alert"}
+      className={`flex items-center gap-3 rounded-xl border-[3px] border-ink px-4 py-3 text-sm font-semibold shadow-hard-sm ${
+        ok ? "bg-lime" : "bg-tangerine"
+      }`}
+    >
+      <span className="kicker shrink-0">{ok ? "Sent" : "Failed"}</span>
+      {text}
     </div>
-  )
-}
+  );
+};
 
-export default Alert
+export default Alert;

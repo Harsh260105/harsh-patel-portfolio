@@ -1,122 +1,79 @@
-import { meta, shopify, starbucks, tesla, sparks, teachnook, tlk } from "../assets/images";
+import { sparks, tlk, roima } from "../assets/images";
 
 import * as icons from "../assets/icons";
 
+// Skills follow the groups on the resume.
 export const skills = [
     // Languages
-    {
-        imageUrl: icons.c,
-        name: "C",
-        type: "Language",
-    },
-    {
-        imageUrl: icons.cpp,
-        name: "C++",
-        type: "Language",
-    },
-    {
-        imageUrl: icons.python,
-        name: "Python",
-        type: "Language",
-    },
-    {
-        imageUrl: icons.sql,
-        name: "SQL",
-        type: "Language",
-    },
+    { imageUrl: icons.c, name: "C", type: "Languages" },
+    { imageUrl: icons.cpp, name: "C++", type: "Languages" },
+    { imageUrl: icons.csharp, name: "C#", type: "Languages" },
+    { imageUrl: icons.python, name: "Python", type: "Languages" },
+    { imageUrl: icons.javascript, name: "JavaScript", type: "Languages" },
+    { imageUrl: icons.typescript, name: "TypeScript", type: "Languages" },
+    { imageUrl: icons.sql, name: "SQL", type: "Languages" },
 
     // Frontend
-    {
-        imageUrl: icons.javascript,
-        name: "JavaScript",
-        type: "Frontend",
-    },
-    {
-        imageUrl: icons.typescript,
-        name: "TypeScript",
-        type: "Frontend",
-    },
-    {
-        imageUrl: icons.react,
-        name: "React.js",
-        type: "Frontend",
-    },
-    {
-        imageUrl: icons.nextjs,
-        name: "Next.js",
-        type: "Frontend",
-    },
-    {
-        imageUrl: icons.tailwindcss,
-        name: "Tailwind CSS",
-        type: "Frontend",
-    },
-    {
-        imageUrl: icons.redux,
-        name: "Redux",
-        type: "Frontend",
-    },
+    { imageUrl: icons.react, name: "React.js", type: "Frontend" },
+    { imageUrl: icons.nextjs, name: "Next.js", type: "Frontend" },
+    { imageUrl: icons.tailwindcss, name: "Tailwind CSS", type: "Frontend" },
+    { imageUrl: icons.redux, name: "Redux Toolkit", type: "Frontend" },
+    { imageUrl: icons.zustand, name: "Zustand", type: "Frontend" },
 
-    // Backend & Databases
-    {
-        imageUrl: icons.nodejs,
-        name: "Node.js",
-        type: "Backend",
-    },
-    {
-        imageUrl: icons.express,
-        name: "Express.js",
-        type: "Backend",
-    },
-    {
-        imageUrl: icons.mongodb,
-        name: "MongoDB",
-        type: "Backend",
-    },
-    {
-        imageUrl: icons.supabase,
-        name: "Supabase",
-        type: "Backend",
-    },
+    // Backend
+    { imageUrl: icons.dotnet, name: "ASP.NET Core", type: "Backend" },
+    { imageUrl: icons.spring, name: "Spring Boot", type: "Backend" },
+    { imageUrl: icons.nodejs, name: "Node.js", type: "Backend" },
+    { imageUrl: icons.express, name: "Express.js", type: "Backend" },
 
-    // Tools and Technologies
-    {
-        imageUrl: icons.git,
-        name: "Git",
-        type: "Tools",
-    },
-    {
-        imageUrl: icons.github,
-        name: "GitHub",
-        type: "Tools",
-    },
-    // You'll need to add these icons in assets
-    {
-        imageUrl: icons.aws,
-        name: "AWS",
-        type: "Tools",
-    },
-    {
-        imageUrl: icons.gcp,
-        name: "GCP",
-        type: "Tools",
-    },
-    {
-        imageUrl: icons.postman,
-        name: "Postman",
-        type: "Tools",
-    },
+    // Databases
+    { imageUrl: icons.postgresql, name: "PostgreSQL", type: "Databases" },
+    { imageUrl: icons.sqlserver, name: "SQL Server", type: "Databases" },
+    { imageUrl: icons.mongodb, name: "MongoDB", type: "Databases" },
+    { imageUrl: icons.mysql, name: "MySQL", type: "Databases" },
+    { imageUrl: icons.redis, name: "Redis", type: "Databases" },
+
+    // Cloud & Tools
+    { imageUrl: icons.aws, name: "AWS", type: "Cloud & Tools" },
+    { imageUrl: icons.docker, name: "Docker", type: "Cloud & Tools" },
+    { imageUrl: icons.supabase, name: "Supabase", type: "Cloud & Tools" },
+    { imageUrl: icons.git, name: "Git", type: "Cloud & Tools" },
+    { imageUrl: icons.github, name: "GitHub", type: "Cloud & Tools" },
+    { imageUrl: icons.postman, name: "Postman", type: "Cloud & Tools" },
 ];
 
 export const experiences = [
     {
-        title: "Full stack Web Development",
-        company_name: "TLK Industries PVT LTD",
+        title: "Junior Software Engineer",
+        company_name: "Roima Intelligence India",
+        icon: roima,
+        iconBg: "#e5e7eb",
+        date: "Jul 2026 - Present",
+        points: [
+            "Contributing to TilliT, a cloud-native MES platform that helps manufacturers build digital plants, integrate local PLC data and manage production operations.",
+            "Developing and enhancing enterprise software and internal libraries, with hands-on exposure to AVEVA MES, PI and related industrial solutions across cloud and client-server environments.",
+        ],
+    },
+    {
+        title: "Software Engineering Intern",
+        company_name: "Roima Intelligence India",
+        icon: roima,
+        iconBg: "#e5e7eb",
+        date: "Jan 2026 - Jul 2026",
+        points: [
+            "Completed enterprise-focused training and developed applications using ASP.NET Core, Spring Boot, React.js and REST APIs.",
+            "Built a Recruitment Management System and an HRMS platform.",
+        ],
+    },
+    {
+        title: "Full Stack Development Intern",
+        company_name: "TLK Industries Pvt Ltd",
         icon: tlk,
         iconBg: "#b7e4c7",
-        date: "May 2025 - June 2025",
+        date: "May 2025 - Jun 2025",
         points: [
-            "Worked on end-to-end development of real-world web applications, handling both frontend (React.js, NextJs) and backend (Node.js, MongoDB, Supabase, PosgreSQL, SQL Lite) tasks.", "Involved in feature development, API integration, and performance optimization across the full stack.",
+            "Developed and maintained web applications using Next.js, Node.js, Express.js and PostgreSQL.",
+            "Built REST APIs, collaborated through Git, and deployed on AWS (EC2, RDS, Lambda, Amplify, Cognito).",
         ],
     },
     {
@@ -124,29 +81,43 @@ export const experiences = [
         company_name: "Sparks to Ideas",
         icon: sparks,
         iconBg: "#accbe1",
-        date: "May 2024 - June 2024",
+        date: "May 2024 - Jun 2024",
         points: [
-            "Completed a 1-month summer internship as a React.js developer at Sparks To Ideas, Ahmedabad.",
-            "Worked alongside experienced professionals on live projects, contributing to various development stages.",
-            "Developed a comprehensive event management site with features like event scheduling and attendee management.",
-            "Gained practical experience in React.js and improved collaborative development abilities in a professional environment.",
+            "Contributed to a live event management web app in React.js: responsive UI components, event scheduling and attendee management.",
+            "Integrated backend APIs and worked with React hooks and routing in a collaborative team.",
         ],
+    },
+];
+
+export const certifications = [
+    {
+        name: "AWS Certified Solutions Architect – Associate (SAA-C03)",
+        issuer: "Amazon Web Services",
+        link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/aed87977224a47ed9de08f1eb7777ebd",
     },
     {
-        title: "Web Developer",
-        company_name: "teachnook",
-        icon: teachnook,
-        iconBg: "#b7e4c7",
-        date: "Jan 2022 - Jan 2023",
-        points: [
-            "Completed a web development remote internship at Teachnook, focusing on building foundational web skills.",
-            "Collaborated with experienced developers on diverse web projects, enhancing my understanding of development processes.",
-            "Learned and applied HTML, CSS, and JavaScript to create functional and visually appealing web pages.",
-            "Gained practical web development skills and improved my ability to collaborate effectively in a remote work environment.",
-        ],
+        name: "Microsoft Certified: Azure AI Fundamentals (AI-900)",
+        issuer: "Microsoft",
+        link: "https://learn.microsoft.com/api/credentials/share/en-us/HarshPatel-6372/44205EA338BE7C61?sharingId=27A79060A0ADA542",
     },
-
+    {
+        name: "Node.js & MongoDB: Developing Back-end Database Applications",
+        issuer: "IBM",
+        link: null,
+    },
+    {
+        name: "Software Engineer",
+        issuer: "HackerRank",
+        link: "https://www.hackerrank.com/certificates/bc7d366b9721",
+    },
 ];
+
+export const education = {
+    degree: "B.Tech, Computer Engineering",
+    school: "Devang Patel Institute of Advanced Technology and Research, CHARUSAT",
+    years: "2022 - 2026",
+    cgpa: "9.13",
+};
 
 export const socialLinks = [
     {
@@ -162,7 +133,7 @@ export const socialLinks = [
     {
         name: 'LinkedIn',
         iconUrl: icons.linkedin,
-        link: 'https://www.linkedin.com/in/harshpatel2601/',
+        link: 'https://www.linkedin.com/in/harsh-patel-b85303256/',
     },
     {
         name: 'Instagram',
@@ -171,74 +142,97 @@ export const socialLinks = [
     }
 ];
 
+// iconUrl: small icon (harsh-patel-portfolio cards). image: cover photo (Harsh-W cards).
+// link: null means the code isn't public yet. status: optional badge, e.g. "In progress".
 export const projects = [
     {
-        iconUrl: icons.stats,
-        theme: 'btn-back-red',
-        name: 'FinWise',
-        techStack: "Next.js, Supabase, Prisma ORM, Gemini API, Custom AI Models, Clerk, Node.js, Express.js, MongoDB",
+        iconUrl: icons.dotnet,
+        category: 'Distributed Systems',
+        name: 'Distributed Job Queue Engine',
+        techStack: "ASP.NET Core, RabbitMQ, MassTransit, PostgreSQL, React.js, SignalR, Docker, OpenTelemetry, Prometheus",
         description: [
-            "Developed 'FinWise,' a financial wellness platform with expense tracking and budgeting tools.",
-            "Used Next.js for the frontend and Supabase with Prisma ORM for secure data management.",
-            "Integrated Gemini API and AI models for smart financial recommendations.",
-            "Implemented Clerk for authentication and secure payment options."
-        ]
-        ,
+            "Distributed background job processor with decoupled worker services, reliable messaging and a live React dashboard.",
+            "Transactional Outbox pattern, so a job and its message are saved together before anything reaches RabbitMQ.",
+            "Idempotent consumers, exponential backoff retries and dead-letter queues, with APIs to requeue failed jobs by hand.",
+            "Real-time job tracking in React over SignalR, with OpenTelemetry and Prometheus for monitoring.",
+        ],
+        link: null,
+    },
+    {
+        iconUrl: icons.jobseekerT,
+        image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=600&fit=crop&crop=center",
+        theme: 'btn-back-blue',
+        category: 'Recruitment',
+        name: 'Recruitment Management Portal',
+        techStack: "ASP.NET Core (.NET 8), EF Core, SQL Server, Hangfire, React 19, TypeScript, Zustand, React Query, Tailwind CSS",
+        description: [
+            "Full-stack hiring platform covering the whole candidate lifecycle: job postings, applications, interviews, offers and analytics.",
+            "JWT authentication with role-based access, and separate candidate, recruiter and HR/admin dashboards.",
+            "Interview scheduling with conflict detection, Jitsi meeting links, evaluation forms and email invitations.",
+            "Hangfire background jobs for offer expiry, job closures and reminders, on a layered ASP.NET Core API.",
+        ],
+        link: 'https://github.com/Harsh260105/Recruitment-Process-Management',
+    },
+    {
+        iconUrl: icons.stats,
+        image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=600&fit=crop&crop=center",
+        theme: 'btn-back-red',
+        category: 'Finance',
+        name: 'FinWise',
+        techStack: "Next.js, Supabase, Prisma, Clerk, Gemini API, ArcJet, Inngest",
+        description: [
+            "Personal finance app with multiple accounts, a monthly budget and AI receipt scanning.",
+            "Gemini API reads a photo of a receipt and fills in the transaction for you to check.",
+            "Inngest runs recurring transactions and emails budget alerts and monthly reports.",
+            "Clerk for authentication and ArcJet for rate limiting.",
+        ],
         link: 'https://github.com/Harsh260105/FinWise',
     },
     {
         iconUrl: icons.propertyO,
+        image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop&crop=center",
         theme: 'btn-back-green',
+        category: 'Real Estate',
         name: 'Urban Axis',
-        techStack: "MERN Stack (MongoDB, Express.js, React.js, Node.js), React Router, Context API, Tailwind CSS, JWT, Cloudinary, Socket.io",
+        techStack: "React.js, SCSS, Node.js, Express.js, MongoDB, Prisma, Leaflet, Cloudinary, Socket.io",
         description: [
-            "Built a MERN stack real estate platform for property search and management.",
-            "Added authentication, media storage with Cloudinary, and interactive maps.",
-            "Integrated real-time chat using Socket.io for user communication.",
-            "Implemented AI-driven property recommendations."
-        ]
-        ,
+            "MERN-stack real estate platform with property listings, interactive maps and image uploads, built in a team of three.",
+            "Real-time chat between buyers and owners using Socket.io.",
+            "JWT-based authentication and Cloudinary for media storage.",
+            "Search filters, saved listings and user profiles.",
+        ],
         link: 'https://github.com/Harsh260105/Urban-Axis',
     },
     {
-        iconUrl: icons.jobseekerT,
-        theme: 'btn-back-blue',
-        name: 'Engineers Depot',
-        techStack: " MongoDB, Express.js, React.js, Node.js with JWT Auth, Tailwind CSS, Cloudinary",
+        iconUrl: icons.go,
+        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=600&fit=crop&crop=center",
+        theme: 'btn-back-orange',
+        category: 'Systems',
+        name: 'Telemetry',
+        status: 'In progress',
+        techStack: "Go, Python, TimescaleDB (PostgreSQL), nginx, mutual TLS, React, TypeScript, Podman / Docker Compose",
         description: [
-            "A full-stack job portal enabling real-time connection between recruiters and job seekers.",
-            "Implemented secure user authentication using JWT and cookies, with separate access for users and admins.",
-            "Integrated dynamic job filters, application tracking, and an admin dashboard for managing listings and users.",
-            "Deployed on Vercel for accessibility."
-        ]
-        ,
-        link: 'https://github.com/Harsh260105/Engineers-Depot',
+            "A Go agent on each of my devices collects CPU, memory, disk, battery, network and security data and ships it to a central server.",
+            "Rides out outages: batches wait in a crash-safe, CRC-checked queue on disk until the server acknowledges them.",
+            "Devices enroll with a one-time token and a pinned CA, then authenticate over mutual TLS with auto-renewing client certificates.",
+            "At-least-once delivery with per-batch deduplication gives exactly-once results in TimescaleDB hypertables with compression and hourly rollups.",
+        ],
+        link: null,
     },
     {
-        iconUrl: icons.quiz,
+        iconUrl: icons.fastapi,
+        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&crop=center",
         theme: 'btn-back-pink',
-        name: 'ZapQuiz',
-        techStack: "Node.js, Express, PostgreSQL, Prisma, Redis, Google Gemini API, Docker, Render",
+        category: 'AI',
+        name: 'LLM Gateway',
+        status: 'In progress',
+        techStack: "Python, FastAPI, httpx, Pydantic, pytest (planned: PostgreSQL, Redis, Prometheus, OpenTelemetry)",
         description: [
-            "Built an AI-powered quiz generation and evaluation microservice using Node.js and Express.",
-            "Integrated Google Gemini API for personalized quiz creation and answer evaluation.",
-            "Implemented JWT-based auth, Redis caching, email verification, and detailed user analytics.",
-            "Deployed on Render with Docker, PostgreSQL, and Prisma for scalable and secure performance."
-        ]
-        ,
-        link: 'https://github.com/Harsh260105/AiQuizzer',
+            "One OpenAI-style chat endpoint designed to sit in front of several LLM providers.",
+            "Working today: non-streaming chat through an async FastAPI service, with an OpenAI adapter and a shared pooled HTTP client.",
+            "The basic request flow is tested against in-process mock providers.",
+            "Next: streaming, an Anthropic adapter, per-team API keys, budgets and rate limits, retries with circuit-breaker failover, and full observability.",
+        ],
+        link: null,
     },
-    // {
-    //     iconUrl: icons.estate,
-    //     theme: 'btn-back-yellow',
-    //     name: 'A Lite Message Encoder',
-    //     techStack: "HTML, CSS, JavaScript, Bootstrap",
-    //     description: [
-    //         'Web application for encoding and decoding messages',
-    //         'Uses a simple yet effective encryption algorithm',
-    //         'Provides user-friendly interface for message transformation',
-    //         'Ensures secure communication through encoding'
-    //     ],
-    //     link: 'https://github.com/Harsh260105/A-Lite-Message-Encoder',
-    // }
 ];

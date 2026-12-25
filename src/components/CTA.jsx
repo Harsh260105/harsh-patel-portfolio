@@ -1,41 +1,27 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "./Icons";
 
-const CTA = ({ variant }) => {
-  // Define different text messages based on the variant
-  const ctaContent = {
-    default: {
-      text: "Have a project in mind? <br /> Let's build something together!",
-      btnText: "Contact",
-    },
-    about: {
-      text: "Want to know more about me? <br /> Let's connect and have a chat!",
-      btnText: "Get In Touch",
-    },
-    projects: {
-      text: "Have a project in mind? <br /> Let's build something together!",
-      btnText: "Contact Me",
-    },
-  };
-
-  const content = ctaContent[variant] || ctaContent.default;
-
-  return (
-    <section className="cta">
-      <p
-        className="cta-text"
-        dangerouslySetInnerHTML={{
-          __html: content.text.replace(
-            "<br />",
-            '<br class="sm:block hidden" />'
-          ),
-        }}
+const CTA = () => (
+  <div className="section">
+    <div className="relative overflow-hidden rounded-[28px] border-[3px] border-ink bg-cobalt px-6 py-14 text-cream shadow-hard-lg sm:px-14 sm:py-20">
+      <span
+        className="absolute -right-10 -top-10 h-44 w-44 rotate-12 rounded-[36px] border-[3px] border-ink bg-tangerine"
+        aria-hidden="true"
       />
-      <Link to="/contact" className="btn">
-        {content.btnText}
+      <span
+        className="absolute -bottom-14 right-40 hidden h-32 w-32 rounded-full border-[3px] border-ink bg-lime md:block"
+        aria-hidden="true"
+      />
+      <p className="kicker relative text-lime">Contact</p>
+      <h2 className="mega relative mt-4 max-w-4xl text-[clamp(3rem,8vw,7rem)] !text-cream">
+        Like what you see? Let&apos;s talk.
+      </h2>
+      <Link to="/contact" className="btn-lime relative mt-10">
+        Get in touch <ArrowRight />
       </Link>
-    </section>
-  );
-};
+    </div>
+  </div>
+);
 
 export default CTA;

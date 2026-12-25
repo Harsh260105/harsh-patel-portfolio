@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.3.3",
-    "@react-spring/three": "^9.7.3",
     "@react-three/drei": "^9.105.2",
     "@react-three/fiber": "^8.16.1",
     "@vercel/analytics": "^1.5.0",
@@ -22,10 +21,7 @@
     "framer-motion": "^12.6.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.3",
-    "react-typed": "^2.0.12",
-    "react-typing-effect": "^2.0.5",
-    "react-vertical-timeline-component": "^3.6.0"
+    "react-router-dom": "^6.22.3"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",
