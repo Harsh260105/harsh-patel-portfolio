@@ -391,7 +391,7 @@ const Gateway = () => {
           <span className="truncate font-bold">/v1/chat/completions</span>
         </span>
         <pre className="mt-2 overflow-hidden whitespace-pre leading-5 text-muted">{`{
-  "model": "gpt-4o-mini",
+  "model": "fast",
   "messages": [
     { "role": "user",
       "content": "…" }
@@ -399,11 +399,11 @@ const Gateway = () => {
 }`}</pre>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-[9px] font-bold uppercase text-muted">Adapters</span>
+        <span className="text-[9px] font-bold uppercase text-muted">Providers</span>
         {["OpenAI", "Anthropic"].map((a, i) => (
-          <span key={a} data-t={i === 0 ? "adapter" : undefined} className={`flex items-center justify-between rounded-lg border-2 border-ink px-2 py-1.5 font-bold ${i === 0 ? "bg-cobalt text-cream" : "border-dashed bg-cream text-muted"}`}>
+          <span key={a} data-t={i === 0 ? "adapter" : undefined} className={`flex items-center justify-between rounded-lg border-2 border-ink px-2 py-1.5 font-bold ${i === 0 ? "bg-cobalt text-cream" : "bg-cream text-ink"}`}>
             {a}
-            {i === 0 ? <span className="h-2 w-2 animate-blink rounded-full bg-lime" /> : <span className="text-[9px]">next</span>}
+            {i === 0 ? <span className="h-2 w-2 animate-blink rounded-full bg-lime" /> : <span className="text-[9px]">failover</span>}
           </span>
         ))}
         <div data-t="ok" className="mt-auto rounded-lg border-2 border-ink bg-cream p-2">
@@ -505,8 +505,8 @@ const byCategory = {
   Recruitment: { C: Pipeline, title: "recruitment / pipeline" },
   Finance: { C: Finance, title: "finwise / dashboard" },
   "Real Estate": { C: Listings, title: "urban-axis / listings" },
-  Systems: { C: Terminal, title: "telemetry-agent — zsh", dark: true },
-  AI: { C: Gateway, title: "llm-gateway / request" },
+  Systems: { C: Terminal, title: "steadybeat — zsh", dark: true },
+  AI: { C: Gateway, title: "tokenweir / request" },
 };
 
 export const ProjectWindow = ({ project, className }) => {

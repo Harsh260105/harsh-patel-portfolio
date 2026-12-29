@@ -52,8 +52,8 @@ const About = () => {
             <p>
               I work across the stack: React and Next.js interfaces, REST APIs in ASP.NET Core, Spring Boot
               and Node.js, and the SQL and NoSQL databases behind them. Recent projects include a recruitment
-              platform in .NET and React and a distributed job queue on RabbitMQ with a live dashboard. A device
-              telemetry system in Go is in progress.
+              platform in .NET and React and a distributed job queue on RabbitMQ with a live dashboard. Device telemetry
+              in Go and a gateway for LLM providers are in progress.
             </p>
           </div>
 
